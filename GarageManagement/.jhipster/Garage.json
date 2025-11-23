@@ -1,0 +1,52 @@
+{
+  "annotations": {
+    "changelogDate": "20251120214718"
+  },
+  "applications": ["jhipster"],
+  "clientRootFolder": "CarHubManagementApi",
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "address",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "telephone",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "email",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "microserviceName": "CarHubManagementApi",
+  "name": "Garage",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "openingTime",
+      "otherEntityRelationshipName": "garage",
+      "relationshipName": "openingTime",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "vehicle",
+      "otherEntityRelationshipName": "garage",
+      "relationshipName": "vehicles",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

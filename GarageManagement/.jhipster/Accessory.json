@@ -1,0 +1,45 @@
+{
+  "annotations": {
+    "changelogDate": "20251120214721"
+  },
+  "applications": ["jhipster"],
+  "clientRootFolder": "CarHubManagementApi",
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "price",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "type",
+      "fieldType": "AccessoryType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "INTERIOR,EXTERIOR,ELECTRONIC,OTHER"
+    }
+  ],
+  "microserviceName": "CarHubManagementApi",
+  "name": "Accessory",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "vehicle",
+      "otherEntityRelationshipName": "accessory",
+      "relationshipName": "vehicle",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

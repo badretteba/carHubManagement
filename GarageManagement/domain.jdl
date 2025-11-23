@@ -1,0 +1,73 @@
+/**
+ * JDL for Renault Garages Management Microservice
+ * Entities: Garage, Vehicle, Accessory, OpeningTime
+ * Constraints: Vehicle quota, required fields
+ * Microservice type: single microservice
+ */
+
+application {
+  entities Garage, Vehicle, Accessory, OpeningTime
+}
+
+enum FuelType {
+    DIESEL, ESSENCE, ELECTRIC, HYBRID
+}
+
+enum AccessoryType {
+    INTERIOR, EXTERIOR, ELECTRONIC, OTHER
+}
+
+entity Garage {
+    name String required
+    address String required
+    telephone String required
+    email String required
+}
+
+entity OpeningTime {
+    dayOfWeek String required
+    startTime Instant required
+    endTime Instant required
+}
+
+entity Vehicle {
+    brand String required
+    model String required
+    manufactureYear Integer required
+    fuelType FuelType required
+}
+
+entity Accessory {
+    name String required
+    description String
+    price BigDecimal required
+    type AccessoryType required
+}
+
+/**
+ * Relationships
+ */
+
+// A Vehicle can have multiple Accessories
+relationship OneToMany {
+    Vehicle{accessory} to Accessory{vehicle}
+}
+
+// A Garage can have multiple OpeningTimes
+relationship OneToMany {
+    Garage{openingTime} to OpeningTime{garage}
+}
+
+// Vehicle can be stored in one Garage
+relationship OneToMany {
+    Garage{vehicles} to Vehicle{garage}
+}
+
+/**
+ * Options
+ */
+paginate Garage, Vehicle, Accessory with pagination
+dto Garage, Vehicle, Accessory, OpeningTime with mapstruct
+service Garage, Vehicle, Accessory, OpeningTime with serviceClass
+
+

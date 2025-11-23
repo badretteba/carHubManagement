@@ -1,0 +1,39 @@
+{
+  "annotations": {
+    "changelogDate": "20251120214719"
+  },
+  "applications": ["jhipster"],
+  "clientRootFolder": "CarHubManagementApi",
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "dayOfWeek",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "startTime",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "endTime",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "microserviceName": "CarHubManagementApi",
+  "name": "OpeningTime",
+  "relationships": [
+    {
+      "otherEntityName": "garage",
+      "otherEntityRelationshipName": "openingTime",
+      "relationshipName": "garage",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

@@ -1,0 +1,344 @@
+openapi: 3.0.3
+info:
+  title: Renault Garages Management API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8081/api
+
+security:
+  - BearerAuth: [] # GLOBAL JWT ENABLED
+
+
+
+
+paths:
+
+  ############################################################
+  #                    AUTHENTICATION
+  ############################################################
+
+  /authenticate:
+    post:
+      summary: Authenticate user
+      tags: [Authentication]
+      description: |
+        Authenticate with username/password to receive a JWT token.
+        Copy the `idToken` and click the **Authorize** button in Swagger UI to set it globally.
+      servers:
+        - url: http://localhost:8082/api
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - username
+                - password
+              properties:
+                username:
+                  type: string
+                  example: admin
+                password:
+                  type: string
+                  format: password
+                  example: admin
+      responses:
+        "200":
+          description: Authentication successful, returns JWT token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  idToken:
+                    type: string
+                    description: JWT token to use in Authorization header
+                    example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        "401":
+          description: Invalid username or password
+  ############################################################
+  #                       GARAGES
+  ############################################################
+
+  /garages:
+    post:
+      summary: Create Garage
+      tags: [Garages]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Garage"
+      responses:
+        "201": { description: Garage created }
+
+    get:
+      summary: List Garages (paginated & sorted)
+      tags: [Garages]
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer }
+        - name: size
+          in: query
+          schema: { type: integer }
+        - name: sort
+          in: query
+          schema: { type: string }
+      responses:
+        "200": { description: Paginated list of garages }
+
+  /garages/{id}:
+    get:
+      summary: Get Garage by ID
+      tags: [Garages]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Garage retrieved }
+
+    put:
+      summary: Update Garage
+      tags: [Garages]
+      parameters:
+        - name: id
+          in: path
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Garage"
+      responses:
+        "200": { description: Garage updated }
+
+    delete:
+      summary: Delete Garage
+      tags: [Garages]
+      parameters:
+        - name: id
+          in: path
+          required: true
+      responses:
+        "204": { description: Garage deleted }
+
+
+  ############################################################
+  #                      VEHICLES
+  ############################################################
+
+  /vehicles:
+    post:
+      summary: Create Vehicle (assign garage via garageId)
+      tags: [Vehicles]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Vehicle"
+      responses:
+        "201": { description: Vehicle created }
+
+    get:
+      summary: List Vehicles (filter by model or garage)
+      tags: [Vehicles]
+      parameters:
+        - name: model
+          in: query
+          schema: { type: string }
+        - name: garageId
+          in: query
+          description: Show only vehicles belonging to a garage
+          schema: { type: integer }
+      responses:
+        "200": { description: Vehicle list }
+
+  /vehicles/{id}:
+    get:
+      summary: Get Vehicle by ID
+      tags: [Vehicles]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Vehicle retrieved }
+
+    put:
+      summary: Update Vehicle
+      tags: [Vehicles]
+      parameters:
+        - name: id
+          in: path
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Vehicle"
+      responses:
+        "200": { description: Vehicle updated }
+
+    delete:
+      summary: Delete Vehicle
+      tags: [Vehicles]
+      parameters:
+        - name: id
+          in: path
+          required: true
+      responses:
+        "204": { description: Vehicle deleted }
+
+
+  ############################################################
+  #                      ACCESSORIES
+  ############################################################
+
+  /accessories:
+    post:
+      summary: Create Accessory
+      tags: [Accessories]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Accessory"
+      responses:
+        "201": { description: Created }
+
+
+    get:
+      summary: List Accessories of a Vehicle
+      tags: [Accessories]
+      parameters:
+        - name: vehicleId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200": { description: Accessory list }
+
+
+  /accessories/{id}:
+    put:
+      summary: Update Accessory
+      tags: [Accessories]
+      parameters:
+        - name: id
+          in: path
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Accessory"
+      responses:
+        "200": { description: Accessory updated }
+
+    delete:
+      summary: Delete Accessory
+      tags: [Accessories]
+      parameters:
+        - name: id
+          in: path
+          required: true
+      responses:
+        "204": { description: Accessory deleted }
+
+
+  ############################################################
+  #                    SEARCH ENDPOINTS
+  ############################################################
+
+  /garages/search:
+    get:
+      summary: Search garages by vehicle brand or accessory availability
+      tags: [Search]
+      parameters:
+        - name: brand
+          in: query
+          schema: { type: string }
+          description: Filter garages by vehicle brand
+        - name: accessoryName
+          in: query
+          schema: { type: string }
+          description: Filter garages that have at least one vehicle with this accessory
+      responses:
+        "200": { description: Search results }
+
+
+
+components:
+  ############################################################
+  #                  SECURITY SCHEME (JWT)
+  ############################################################
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  ############################################################
+  #                        SCHEMAS
+  ############################################################
+
+  schemas:
+    Garage:
+      type: object
+      required: [name, address, telephone, email]
+      properties:
+        id: { type: integer, readOnly: true }
+        name: { type: string }
+        address: { type: string }
+        telephone: { type: string }
+        email: { type: string }
+        openingTimes:
+          type: array
+          items:
+            $ref: "#/components/schemas/OpeningTime"
+
+    OpeningTime:
+      type: object
+      required: [dayOfWeek, startTime, endTime]
+      properties:
+        dayOfWeek: { type: string }
+        startTime: { type: string, format: date-time }
+        endTime: { type: string, format: date-time }
+
+    Vehicle:
+      type: object
+      required: [brand, model, manufactureYear, fuelType, garageId]
+      properties:
+        id: { type: integer, readOnly: true }
+        brand: { type: string }
+        model: { type: string }
+        manufactureYear: { type: integer }
+        fuelType:
+          type: string
+          enum: [DIESEL, ESSENCE, ELECTRIC, HYBRID]
+        garageId:
+          type: integer
+          description: "ID of the garage where this vehicle belongs"
+        garage:
+          $ref: "#/components/schemas/Garage"
+
+    Accessory:
+      type: object
+      required: [name, price, type]
+      properties:
+        id: { type: integer, readOnly: true }
+        name: { type: string }
+        description: { type: string }
+        price: { type: number, format: float }
+        type:
+          type: string
+          enum: [INTERIOR, EXTERIOR, ELECTRONIC, OTHER]

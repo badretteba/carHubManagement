@@ -1,0 +1,53 @@
+{
+  "annotations": {
+    "changelogDate": "20251120214720"
+  },
+  "applications": ["jhipster"],
+  "clientRootFolder": "CarHubManagementApi",
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "brand",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "model",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "manufactureYear",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fuelType",
+      "fieldType": "FuelType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DIESEL,ESSENCE,ELECTRIC,HYBRID"
+    }
+  ],
+  "microserviceName": "CarHubManagementApi",
+  "name": "Vehicle",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "accessory",
+      "otherEntityRelationshipName": "vehicle",
+      "relationshipName": "accessory",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "garage",
+      "otherEntityRelationshipName": "vehicles",
+      "relationshipName": "garage",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}
